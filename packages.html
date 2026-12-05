@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Packages | EXPLORE TOUR AND TRAVELS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #123b5b;
+    --gold: #d5a52e;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background: #f7f8fa;
+    color: #142b40;
+}
+
+/* Hero Banner */
+.packages-hero {
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+    linear-gradient(rgba(5,30,52,.55),rgba(5,30,52,.35)),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85')
+    center/cover no-repeat;
+}
+
+.packages-hero h1 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(42px,6vw,76px);
+    font-style: italic;
+    font-weight: bold;
+}
+
+.packages-hero h1 span {
+    color: #f5c84d;
+}
+
+.packages-hero p {
+    color: white;
+    font-size: 20px;
+}
+
+/* Main section */
+.package-wrap {
+    max-width: 1500px;
+    margin: auto;
+    padding: 25px 24px 65px;
+}
+
+/* Category buttons */
+.category-bar {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 22px;
+}
+
+.category-btn {
+    flex: 0 0 auto;
+    border: 1px solid #ddd;
+    background: white;
+    color: #142b40;
+    border-radius: 14px;
+    padding: 13px 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.category-btn i {
+    margin-right: 8px;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: linear-gradient(135deg,#f3d36e,#d2a12a);
+    color: #172638;
+}
+
+/* Package Grid */
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 25px 24px;
+}
+
+/* Package Card */
+.tour-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px #102b4018;
+    border: 1px solid #e7e9ec;
+    transition: .3s;
+}
+
+.tour-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #102b4024;
+}
+
+.tour-photo {
+    height: 245px;
+    position: relative;
+    overflow: hidden;
+}
+
+.tour-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.tour-card:hover .tour-photo img {
+    transform: scale(1.05);
+}
+
+.tour-photo:after {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(transparent,rgba(0,0,0,.83));
+}
+
+.duration {
+    position: absolute;
+    z-index: 2;
+    right: 15px;
+    top: 15px;
+    background: white;
+    color: var(--navy);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.popular {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 15px;
+    background: #d92f35;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 0 18px 18px 0;
+    font-weight: 700;
+}
+
+.photo-caption {
+    position: absolute;
+    z-index: 2;
+    left: 22px;
+    right: 15px;
+    bottom: 15px;
+    color: white;
+}
+
+.photo-caption h3 {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.photo-caption p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.photo-caption i {
+    color: #ffca3a;
+    margin-right: 6px;
+}
+
+/* Price and Buttons */
+.tour-info {
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.price-label {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.price {
+    font-size: 27px;
+    font-weight: 800;
+    color: #a97808;
+}
+
+.per-person {
+    font-size: 13px;
+    margin: 3px 0 0;
+}
+
+.tour-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 145px;
+}
+
+.details-btn,
+.book-btn {
+    display: block;
+    text-align: center;
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.details-btn {
+    border: 1px solid #28394a;
+    color: #142b40;
+    background: white;
+}
+
+.book-btn {
+    background: linear-gradient(135deg,#ffdc72,#d59d08);
+    color: #171b20;
+    border: 1px solid #d8a52d;
+}
+
+.details-btn:hover {
+    background: #edf2f6;
+    color: #142b40;
+}
+
+.book-btn:hover {
+    background: #bd8a0b;
+    color: white;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 35px;
+}
+
+/* Responsive */
+@media(max-width:991px) {
+    .package-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:600px) {
+    .package-wrap {
+        padding: 15px 13px 45px;
+    }
+
+    .package-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tour-photo {
+        height: 225px;
+    }
+
+    .tour-info {
+        padding: 13px;
+    }
+
+    .tour-actions {
+        min-width: 130px;
+    }
+
+    .packages-hero {
+        min-height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="container-fluid bg-primary px-5 d-none d-lg-block">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <a href="mailto:exploretourtravels09@gmail.com" class="text-muted me-4">
+                <i class="fas fa-envelope text-secondary me-2"></i>
+                exploretourtravels09@gmail.com
+            </a>
+            <a href="tel:9330699413" class="text-muted">
+                <i class="fas fa-phone-alt text-secondary me-2"></i>
+                9330699413 / 9831564141
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="container-fluid nav-bar p-0">
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
+
+<a href="index.html" class="navbar-brand p-0">
+    <h1 class="display-5 text-secondary m-0">
+        <img src="img/explore.png" class="img-fluid" alt="Logo">
+        EXPLORE TOUR AND TRAVELS
+    </h1>
+</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+<span class="fa fa-bars"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarCollapse">
+<div class="navbar-nav ms-auto py-0">
+    <a href="index.html" class="nav-item nav-link">Home</a>
+    <a href="about.html" class="nav-item nav-link">About</a>
+    <a href="moktan.html" class="nav-item nav-link">Moktan</a>
+    <a href="packages.html" class="nav-item nav-link active">Packages</a>
+    <a href="contact.html" class="nav-item nav-link">Contact</a>
+</div>
+</div>
+</nav>
+</div>
+
+<!-- HERO BANNER -->
+<header class="packages-hero">
+<div>
+    <h1>Our Tour <span>Packages</span></h1>
+    <p>Discover India with Explore Tour And Travels</p>
+</div>
+</header>
+
+<!-- PACKAGE SECTION -->
+<main class="package-wrap">
+
+<div class="category-bar">
+    <button class="category-btn active" data-filter="all">
+        <i class="fas fa-th-large"></i>All Packages
+    </button>
+    <button class="category-btn" data-filter="darjeeling">
+        <i class="fas fa-mountain"></i>Darjeeling
+    </button>
+    <button class="category-btn" data-filter="north-bengal">
+        <i class="fas fa-tree"></i>North Bengal
+    </button>
+    <button class="category-btn" data-filter="sikkim">
+        <i class="fas fa-mountain"></i>Sikkim
+    </button>
+    <button class="category-btn" data-filter="meghalaya">
+        <i class="fas fa-cloud-rain"></i>Meghalaya
+    </button>
+    <button class="category-btn" data-filter="kerala">
+        <i class="fas fa-umbrella-beach"></i>Kerala
+    </button>
+    <button class="category-btn" data-filter="gujarat">
+        <i class="fas fa-landmark"></i>Gujarat
+    </button>
+    <button class="category-btn" data-filter="ladakh">
+        <i class="fas fa-mountain"></i>Leh Ladakh
+    </button>
+</div>
+
+<section class="package-grid" id="packageGrid">
+
+<!-- DARJEELING -->
+<article class="tour-card" data-category="darjeeling">
+<div class="tour-photo">
+    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=85" alt="Darjeeling">
+    <span class="popular">★ Popular Package</span>
+    <span class="duration">3N / 4D</span>
+    <div class="photo-caption">
+        <h3>Darjeeling Offbeat</h3>
+        <p><i class="fas fa-map-marker-alt"></i>Sittong – Takdah – Darjeeling</p>
+    </div>
+</div>
+<div class="tour-info">
+    <div>
+        <p class="price-label">Starting From</p>
+        <div class="price">₹6,150/-</div>
+        <p class="per-person">Per Person</p>
+    </div>
+    <div class="tour-actions">
+        <a href="contact.html" class="details-btn">View Details</a>
+        <a href="https://wa.me/919330699413?text=Darjeeling%20Package" class="book-btn" target="_blank">Book Now</a>
+    </div>
+</div>
+</article>
+
+<!-- NORTH BENGAL -->
+<article class="tour-card" data-category="north-bengal">
+<div class="tour-photo">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="North Bengal">
+    <span class="duration">4N / 5D</span>
+    <div class="photo-caption">
+        <h3>North Bengal Explorer</h3>
+        <p><i class="fas fa-map-marker-alt"></i>Lava – Lolegaon – Rishop – Kolakham</p>
+    </div>
+</div>
+<div class="tour-info">
+    <div>
+        <p class="price-label">Starting From</p>
+        <div class="price">₹7,450/-</div>
+        <p class="per-person">Per Person</p>
+    </div>
+    <div class="tour-actions">
+        <a href="contact.html" class="details-btn">View Details</a>
+        <a href="https://wa.me/919330699413?text=North%20Bengal%20Package" class="book-btn" target="_blank">Book Now</a>
+    </div>
+</div>
+</article>
+
+<!-- MEGHALAYA -->
+<article class="tour-card" data-category="meghalaya">
+<div class="tour-photo">
+    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=85" alt="Meghalaya">
+    <span class="duration">6N / 7D</span>
+    <div class="photo-caption">
+        <h3>Meghalaya Tour</h3>
+        <p><i class="fas fa-map-marker-alt"></i>Shillong – Cherrapunji – Dawki</p>
+    </div>
+</div>
+<div class="tour-info">
+    <div>
+        <p class="price-label">Starting From</p>
+        <div class="price">₹19,000/-</div>
+        <p class="per-person">Per Person</p>
+    </div>
+    <div class="tour-actions">
+        <a href="contact.html" class="details-btn">View Details</a>
+        <a href="https://wa.me/919330699413?text=Meghalaya%20Package" class="book-btn" target="_blank">Book Now</a>
+    </div>
+</div>
+</article>
+
+<!-- KERALA -->
+<article class="tour-card" data-category="kerala">
+<div class="tour-photo">
+    <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85" alt="Kerala">
+    <span class="duration">7N / 8D</span>
+    <div class="photo-caption">
+        <h3>Kerala &amp; Kanyakumari</h3>
+        <p><i class="fas fa-map-marker-alt"></i>Munnar – Alleppey – Kanyakumari</p>
+    </div>
+</div>
+<div class="tour-info">
+    <div>
+        <p class="price-label">Starting From</p>
+        <div class="price">₹23,000/-</div>
+        <p class="per-person">Per Person</p>
+    </div>
+    <div class="tour-actions">
+        <a href="contact.html" class="details-btn">View Details</a>
+        <a href="https://wa.me/919330699413?text=Kerala%20Package" class="book-btn" target="_blank">Book Now</a>
+    </div>
+</div>
+</article>
+
+<!-- GUJARAT -->
+<article class="tour-card" data-category="gujarat">
+<div class="tour-photo">
+    <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85" alt="Gujarat">
+    <span class="duration">14N / 15D</span>
+    <div class="photo-caption">
+        <h3>Gujarat Heritage Tour</h3>
+        <p><i class="fas fa-map-marker-alt"></i>Ahmedabad – Dwarka – Somnath</p>
+    </div>
+</div>
+<div class="tour-info">
+    <div>
+        <p class="price-label">Starting From</p>
+        <div class="price">₹29,000/-</div>
+        <p class="per-person">Per Person</p>
+    </div>
+    <div class="tour-actions">
+        <a href="contact.html" class="details-btn">View Details</a>
+        <a href="https://wa.me/919330699413?text=Gujarat%20Package" class="book-btn" target="_blank">Book Now</a>
+    </div>
+</div>
+</article>
+
+<!-- LADAKH -->
+<article class="tour-card" data-category="ladakh">
+<div class="tour-photo">
+    <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=85" alt="Leh Ladakh">
+    <span class="duration">5N / 6D</span>
+    <div class="photo-caption">
+        <h3>Leh – Ladakh Expedition</h3>
+        <p><i class="fas fa-map-marker-alt"></i>Leh – Nubra Valley – Pangong</p>
+    </div>
+</div>
+<div class="tour-info">
+    <div>
+        <p class="price-label">Starting From</p>
+        <div class="price">₹35,000/-</div>
+        <p class="per-person">Per Person</p>
+    </div>
+    <div class="tour-actions">
+        <a href="contact.html" class="details-btn">View Details</a>
+        <a href="https://wa.me/919330699413?text=Leh%20Ladakh%20Package" class="book-btn" target="_blank">Book Now</a>
+    </div>
+</div>
+</article>
+
+</section>
+
+<div class="no-results" id="noResults">
+    No packages found in this category yet.
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<div class="container-fluid footer py-5">
+<div class="container py-4">
+<div class="row g-4">
+    <div class="col-md-6">
+        <h4 class="text-secondary mb-4">EXPLORE TOUR AND TRAVELS</h4>
+        <p class="text-white">Your trusted travel partner for memorable journeys across India.</p>
+    </div>
+    <div class="col-md-6">
+        <h4 class="text-secondary mb-4">Contact Info</h4>
+        <p class="text-white">9330699413 / 9831564141</p>
+        <p class="text-white">exploretourtravels09@gmail.com</p>
+    </div>
+</div>
+</div>
+</div>
+
+<div class="container-fluid copyright py-3">
+<div class="container text-center">
+    <span class="text-white">© EXPLORE TOUR AND TRAVELS. All Rights Reserved.</span>
+</div>
+</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919330699413" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+<!-- CATEGORY FILTER -->
+<script>
+document.querySelectorAll('.category-btn').forEach(function(button) {
+    button.addEventListener('click', function() {
+
+        document.querySelectorAll('.category-btn').forEach(function(btn) {
+            btn.classList.remove('active');
+        });
+
+        this.classList.add('active');
+
+        var filter = this.dataset.filter;
+        var visible = 0;
+
+        document.querySelectorAll('.tour-card').forEach(function(card) {
+            var show = filter === 'all' || card.dataset.category === filter;
+            card.style.display = show ? '' : 'none';
+            if(show) visible++;
+        });
+
+        document.getElementById('noResults').style.display =
+            visible ? 'none' : 'block';
+    });
+});
+</script>
+
+</body>
+</html>
+
